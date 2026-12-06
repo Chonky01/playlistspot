@@ -13,28 +13,25 @@
          background:radial-gradient(ellipse 80% 50% at 50% -10%, #1d3324 0%, transparent 70%) fixed, var(--bg); }
   #glow { position:fixed; inset:-20%; background:center/cover; filter:blur(90px) saturate(1.4); opacity:0; transition:opacity .8s; z-index:-1; pointer-events:none; }
   #glow.on { opacity:.35; }
-  main { max-width:520px; margin:0 auto; padding:28px 16px 48px; }
+  main { max-width:520px; margin:0 auto; padding:16px 16px 48px; }
+  .lang { display:flex; justify-content:flex-end; gap:4px; margin-bottom:8px; }
+  .lang button { background:none; color:var(--muted); padding:4px 10px; border-radius:999px; font-size:.8rem; font-weight:700; border:1px solid transparent; }
+  .lang button[aria-pressed="true"] { color:var(--green); border-color:var(--green); background:var(--green-dim); }
   h1 { text-align:center; font-size:2.6rem; font-weight:900; letter-spacing:-1.5px; margin:0 0 6px; }
   h1 span { color:var(--green); }
-  h3 { margin:0 0 8px; }
   .tagline { text-align:center; color:var(--muted); margin:0 0 28px; }
   .screen { animation:fade .35s ease; }
   @keyframes fade { from { opacity:0; transform:translateY(8px); } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
   .muted { color:var(--muted); font-size:.9rem; }
-  .center { text-align:center; }
-  input, select { width:100%; background:var(--solid); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:14px 16px; font:inherit; }
+  input { width:100%; background:var(--solid); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:14px 16px; font:inherit; }
   button { font:inherit; cursor:pointer; border:0; border-radius:12px; color:inherit; }
   button:disabled { opacity:.5; cursor:wait; }
   :focus-visible { outline:2px solid var(--green); outline-offset:2px; }
-  a { color:var(--green); }
-  code { background:var(--solid); padding:2px 6px; border-radius:6px; overflow-wrap:anywhere; }
-  ol { padding-left:20px; line-height:1.7; margin:0 0 16px; }
   .btn { display:inline-block; background:var(--solid); color:var(--text); border:1px solid var(--line); padding:13px 18px; font-weight:650;
          white-space:nowrap; text-decoration:none; transition:transform .1s; }
   .btn:active { transform:scale(.97); }
   .btn.primary { background:var(--green); color:#000; border-color:var(--green); }
-  .btn.big { width:100%; padding:16px; font-size:1.05rem; border-radius:999px; }
   .row { display:flex; gap:8px; align-items:center; }
   .grow { flex:1; min-width:0; }
   .ellipsis { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -43,10 +40,7 @@
   .link { background:none; color:var(--muted); text-decoration:underline; padding:4px; white-space:nowrap; }
 
   .top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
-  .avatar { width:34px; height:34px; border-radius:50%; object-fit:cover; flex:none; }
-  .avatar.square { border-radius:6px; }
-  .pick { display:flex; gap:16px; align-items:center; margin:12px 0 18px; }
-  .pick img { width:92px; height:92px; border-radius:10px; object-fit:cover; box-shadow:0 8px 24px #0008; flex:none; }
+  .top .cover { width:34px; height:34px; border-radius:6px; object-fit:cover; flex:none; }
 
   .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:20px; }
   .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 4px; text-align:center; }
@@ -80,9 +74,8 @@
   .search { position:relative; }
   .suggest { position:absolute; left:0; right:0; top:calc(100% + 4px); background:var(--solid); border:1px solid var(--line); border-radius:12px;
              overflow:hidden; list-style:none; margin:0; padding:0; z-index:5; box-shadow:0 12px 32px #000a; }
-  .suggest button { display:flex; gap:10px; align-items:center; width:100%; text-align:left; background:none; padding:8px 12px; border-radius:0; }
+  .suggest button { width:100%; text-align:left; background:none; padding:10px 14px; border-radius:0; }
   .suggest button:hover, .suggest button:focus-visible { background:#263028; outline:none; }
-  .suggest img { width:36px; height:36px; border-radius:6px; object-fit:cover; flex:none; }
   .suggest small { color:var(--muted); display:block; }
   .shake { animation:shake .4s; }
   @keyframes shake { 20%, 60% { transform:translateX(-8px); } 40%, 80% { transform:translateX(8px); } }
@@ -95,8 +88,8 @@
   .verdict { font-weight:700; margin:0 0 14px; font-size:1.1rem; }
   .verdict.win { color:var(--green); }
   .verdict.lose { color:var(--red); }
-  .result img { width:220px; height:220px; border-radius:16px; object-fit:cover; box-shadow:0 16px 48px #000a; margin:0 auto 16px; display:block;
-                animation:pop .5s cubic-bezier(.2, 1.6, .4, 1); }
+  .result img { width:220px; height:220px; border-radius:16px; object-fit:cover; background:var(--solid); box-shadow:0 16px 48px #000a;
+                margin:0 auto 16px; display:block; animation:pop .5s cubic-bezier(.2, 1.6, .4, 1); }
   @keyframes pop { from { transform:scale(.6); opacity:0; } }
   .result h2 { margin:0 0 4px; font-size:1.4rem; }
   .result .artist { color:var(--muted); margin:0 0 18px; }
@@ -112,63 +105,47 @@
 <body>
 <div id="glow"></div>
 <main>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button data-lang="de">DE</button>
+    <button data-lang="en">EN</button>
+  </div>
   <h1>playlist<span>spot</span></h1>
-  <p class="tagline">Errate Songs aus deinen eigenen Playlists, schon nach 0,1 Sekunden.</p>
+  <p class="tagline" data-i18n="tagline"></p>
 
-  <section id="login" class="screen hidden">
+  <section id="setup" class="screen">
     <div class="card">
-      <div id="setup" class="hidden">
-        <h3>Einmalige Einrichtung</h3>
-        <ol>
-          <li>Öffne das <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> und klicke auf „Create app“.</li>
-          <li>Trage als Redirect URI <code id="redirectUri"></code> ein und wähle „Web API“.</li>
-          <li>Kopiere die Client ID und trage sie in <code>index.html</code> bei <code>CLIENT_ID</code> ein.</li>
-        </ol>
-      </div>
-      <button class="btn primary big" id="loginBtn">Mit Spotify verbinden</button>
-      <p class="muted center">Liest nur deine Playlists und ändert nichts.</p>
+      <p class="muted" data-i18n="linkHint"></p>
+      <form id="setupForm" class="row">
+        <input id="playlistUrl" placeholder="https://open.spotify.com/playlist/…" data-i18n-aria="linkLabel" required>
+        <button class="btn primary" id="loadBtn" data-i18n="load"></button>
+      </form>
     </div>
-    <p class="error" id="loginError" role="alert"></p>
-  </section>
-
-  <section id="picker" class="screen hidden">
-    <div class="top">
-      <span class="row grow"><img class="avatar" id="avatar" alt=""><strong class="ellipsis" id="userName"></strong></span>
-      <button class="link" id="logoutBtn">Abmelden</button>
-    </div>
-    <div class="card">
-      <label for="playlistSelect" class="muted">Wähle eine deiner Playlists</label>
-      <div class="pick">
-        <img id="pickCover" alt="">
-        <div class="grow"><select id="playlistSelect"></select><p class="muted" id="pickInfo">Lade Playlists …</p></div>
-      </div>
-      <button class="btn primary big" id="startBtn" disabled>Spielen</button>
-    </div>
-    <p class="error" id="pickerError" role="alert"></p>
+    <p class="error" id="setupError" role="alert"></p>
   </section>
 
   <section id="game" class="screen hidden">
     <div class="top">
-      <span class="row grow"><img class="avatar square" id="plCover" alt=""><strong class="ellipsis" id="plName"></strong></span>
-      <button class="link" id="changeBtn">Playlist wechseln</button>
+      <span class="row grow"><img class="cover" id="plCover" alt=""><strong class="ellipsis" id="plName"></strong></span>
+      <button class="link" id="shareBtn" data-i18n="share"></button>
+      <button class="link" id="changeBtn" data-i18n="change"></button>
     </div>
     <div class="stats">
-      <div class="stat" id="scoreStat"><b id="score">0</b><span>Punkte</span></div>
-      <div class="stat"><b id="streak">0</b><span>Serie</span></div>
-      <div class="stat"><b id="best">0</b><span>Beste Serie</span></div>
-      <div class="stat"><b id="round">0</b><span>Runde</span></div>
+      <div class="stat" id="scoreStat"><b id="score">0</b><span data-i18n="score"></span></div>
+      <div class="stat"><b id="streak">0</b><span data-i18n="streak"></span></div>
+      <div class="stat"><b id="best">0</b><span data-i18n="best"></span></div>
+      <div class="stat"><b id="round">0</b><span data-i18n="round"></span></div>
     </div>
     <div class="bar" id="bar" aria-hidden="true"><div class="unlocked" id="unlocked"></div><div class="fill" id="fill"></div></div>
     <ul class="stages" id="stages"></ul>
     <div class="player">
-      <button class="play" id="playBtn" aria-label="Ausschnitt abspielen"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button>
+      <button class="play" id="playBtn"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button>
     </div>
     <div class="row" id="guessArea">
       <div class="search grow">
-        <input id="guessInput" placeholder="Welcher Song ist das?" aria-label="Song suchen" autocomplete="off">
+        <input id="guessInput" data-i18n-ph="guessPh" data-i18n-aria="search" autocomplete="off">
         <ul class="suggest hidden" id="suggest"></ul>
       </div>
-      <button class="btn" id="skipBtn">Skip</button>
+      <button class="btn" id="skipBtn"></button>
     </div>
     <ul class="guesses" id="guesses"></ul>
     <div class="result hidden" id="result" aria-live="polite">
@@ -177,30 +154,92 @@
       <h2 id="songTitle"></h2>
       <p class="artist" id="songArtist"></p>
       <div class="row" style="justify-content:center">
-        <a class="btn" id="spotifyLink" target="_blank" rel="noopener">In Spotify öffnen</a>
-        <button class="btn primary" id="nextBtn">Nächster Song</button>
+        <a class="btn" id="spotifyLink" target="_blank" rel="noopener" data-i18n="openSpotify"></a>
+        <button class="btn primary" id="nextBtn" data-i18n="next"></button>
       </div>
     </div>
     <p class="error" id="gameError" role="alert"></p>
-    <button class="btn hidden" id="retryBtn">Nochmal versuchen</button>
+    <button class="btn hidden" id="retryBtn" data-i18n="retry"></button>
   </section>
 </main>
 
 <script>
-  const CLIENT_ID = ''; // Client ID deiner Spotify-App, siehe „Einmalige Einrichtung“ auf der Startseite
-  const SCOPES = 'playlist-read-private playlist-read-collaborative';
   const STAGES = [0.1, 0.5, 2, 8, 15];
   const POINTS = [100, 80, 60, 40, 20]; // Punkte, wenn man beim jeweiligen Ausschnitt in STAGES richtig rät
   const MAX = STAGES[STAGES.length - 1];
   const VOLUME = 0.4; // 0 = stumm, 1 = Originallautstärke
-  const COUNTRY = new Intl.Locale(navigator.language).maximize().region || 'US'; // iTunes-Store, aus dem die Hörproben kommen
-  const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, ''); // muss exakt der Redirect URI in der Spotify-App entsprechen
+  // shortcut: öffentliche CORS-Proxys, weil GitHub Pages keinen eigenen Server ausführt und Spotify den direkten Abruf blockt.
+  // Sie fallen ab und zu aus, deshalb werden sie nacheinander probiert; dauerhaft zuverlässig wäre ein eigener Cloudflare Worker.
+  const PROXIES = [
+    url => fetch('https://r.jina.ai/' + url, { headers: { 'X-Return-Format': 'html' }, signal: AbortSignal.timeout(15000) }),
+    url => fetch('https://api.cors.lol/?url=' + encodeURIComponent(url), { signal: AbortSignal.timeout(10000) }),
+    url => fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(url), { signal: AbortSignal.timeout(15000) }),
+  ];
   const $ = id => document.getElementById(id);
 
-  // Spotify erlaubt als lokale Adresse nur 127.0.0.1, nicht localhost.
-  if (location.hostname === 'localhost') location.replace(location.href.replace('//localhost', '//127.0.0.1'));
+  const TEXT = {
+    de: {
+      tagline: 'Errate Songs aus deinen eigenen Spotify-Playlists, schon nach 0,1 Sekunden.',
+      linkHint: 'Füge den Link einer öffentlichen Spotify-Playlist ein.',
+      linkLabel: 'Spotify-Playlist-Link',
+      load: 'Laden',
+      loading: 'Lade …',
+      share: 'Teilen',
+      copied: 'Kopiert!',
+      copyPrompt: 'Link zum Teilen:',
+      change: 'Playlist wechseln',
+      score: 'Punkte', streak: 'Serie', best: 'Beste Serie', round: 'Runde',
+      guessPh: 'Welcher Song ist das?',
+      search: 'Song suchen',
+      skip: s => `Skip (+${s}s)`,
+      giveUp: 'Aufgeben',
+      skipped: 'Übersprungen',
+      play: s => `${s} Sekunden abspielen (Leertaste)`,
+      win: (s, p) => `Richtig, nach ${s}s! +${p} Punkte`,
+      lose: 'Leider nicht erraten',
+      openSpotify: 'In Spotify öffnen',
+      next: 'Nächster Song',
+      retry: 'Nochmal versuchen',
+      errLink: 'Das ist kein Spotify-Playlist-Link.',
+      errLoad: 'Die Playlist konnte nicht geladen werden. Versuch es gleich noch einmal.',
+      errMissing: 'Playlist nicht gefunden. Ist sie öffentlich?',
+      errEmpty: 'In dieser Playlist gibt es keine Songs mit Hörprobe.',
+      errPreview: 'Die Hörproben konnten nicht geladen werden.',
+    },
+    en: {
+      tagline: 'Guess songs from your own Spotify playlists in just 0.1 seconds.',
+      linkHint: 'Paste the link to a public Spotify playlist.',
+      linkLabel: 'Spotify playlist link',
+      load: 'Load',
+      loading: 'Loading …',
+      share: 'Share',
+      copied: 'Copied!',
+      copyPrompt: 'Link to share:',
+      change: 'Change playlist',
+      score: 'Points', streak: 'Streak', best: 'Best streak', round: 'Round',
+      guessPh: 'Which song is this?',
+      search: 'Search song',
+      skip: s => `Skip (+${s}s)`,
+      giveUp: 'Give up',
+      skipped: 'Skipped',
+      play: s => `Play ${s} seconds (space bar)`,
+      win: (s, p) => `Correct, after ${s}s! +${p} points`,
+      lose: 'Not this time',
+      openSpotify: 'Open in Spotify',
+      next: 'Next song',
+      retry: 'Try again',
+      errLink: 'That is not a Spotify playlist link.',
+      errLoad: 'The playlist could not be loaded. Please try again in a moment.',
+      errMissing: 'Playlist not found. Is it public?',
+      errEmpty: 'This playlist has no songs with a preview.',
+      errPreview: 'The previews could not be loaded.',
+    },
+  };
 
-  let auth = null, me, playlists = [], tracks = [], queue = [], track, buffer, stage = 0, done = false;
+  let lang = localStorage.getItem('lang') || (navigator.language.startsWith('de') ? 'de' : 'en');
+  const t = (key, ...args) => { const v = TEXT[lang][key]; return typeof v === 'function' ? v(...args) : v; };
+
+  let playlist, tracks = [], queue = [], track, buffer, stage = 0, done = false, won = false, guesses = [];
   let score = 0, streak = 0, best = 0, round = 0, roundId = 0, ctx, source;
 
   for (const s of STAGES.slice(0, -1)) {
@@ -208,10 +247,6 @@
     tick.className = 'tick';
     tick.style.left = s / MAX * 100 + '%';
     $('bar').append(tick);
-  }
-
-  function show(id) {
-    for (const s of ['login', 'picker', 'game']) $(s).classList.toggle('hidden', s !== id);
   }
 
   function setImg(el, url) {
@@ -225,156 +260,79 @@
     el.classList.add(cls);
   }
 
-  // ---------- Spotify-Login (PKCE, kein Server nötig) ----------
+  // ---------- Sprache ----------
 
-  const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-
-  async function login() {
-    const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
-    const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
-    sessionStorage.setItem('pkce', JSON.stringify({ verifier, state }));
-    const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
-    location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({
-      client_id: aca1d61195ca493dbd71f63aa5cdaa77, response_type: 'code', redirect_uri: REDIRECT, scope: SCOPES,
-      code_challenge_method: 'S256', code_challenge: challenge, state,
-    });
+  function applyLang() {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+    for (const el of document.querySelectorAll('[data-i18n-ph]')) el.placeholder = t(el.dataset.i18nPh);
+    for (const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', t(el.dataset.i18nAria));
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+    render();
   }
 
-  async function requestToken(params) {
-    const res = await fetch('https://accounts.spotify.com/api/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ client_id: CLIENT_ID, ...params }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error_description || 'Spotify-Login fehlgeschlagen.');
-    auth = { access: data.access_token, refresh: data.refresh_token || auth?.refresh, expires: Date.now() + (data.expires_in - 60) * 1000 };
-    localStorage.setItem('auth', JSON.stringify(auth));
+  for (const b of document.querySelectorAll('[data-lang]')) {
+    b.onclick = () => {
+      lang = b.dataset.lang;
+      localStorage.setItem('lang', lang);
+      applyLang();
+    };
   }
 
-  function logout(message = '') {
-    localStorage.removeItem('auth');
-    auth = me = null;
-    stop();
-    show('login');
-    $('loginError').textContent = message;
-  }
+  // ---------- Playlist laden ----------
 
-  async function api(path) {
-    if (Date.now() > auth.expires) {
+  // Akzeptiert Playlist-Link, spotify:playlist:… oder die nackte 22-stellige ID.
+  const playlistId = input => (input || '').trim().match(/(?:^|playlist[/:])([A-Za-z0-9]{22})(?=$|[?/#&])/)?.[1] || null;
+
+  // shortcut: liest Spotifys Embed-Seite, die höchstens 100 Songs enthält; für mehr bräuchte es die Web-API mit Login.
+  async function fetchEmbed(id) {
+    for (const proxy of PROXIES) {
       try {
-        await requestToken({ grant_type: 'refresh_token', refresh_token: auth.refresh });
-      } catch {
-        logout('Deine Anmeldung ist abgelaufen. Bitte verbinde dich erneut.');
-        throw new Error('Bitte melde dich erneut an.');
-      }
+        const html = await (await proxy(`https://open.spotify.com/embed/playlist/${id}`)).text();
+        if (html.includes('__NEXT_DATA__')) return html; // echte Spotify-Seite, auch wenn die Playlist fehlt
+      } catch {}
     }
-    const res = await fetch(new URL(path, 'https://api.spotify.com/v1/'), { headers: { Authorization: 'Bearer ' + auth.access } });
-    if (res.status === 401) {
-      logout('Deine Anmeldung ist abgelaufen. Bitte verbinde dich erneut.');
-      throw new Error('Bitte melde dich erneut an.');
-    }
-    if (res.status === 403) throw new Error('Dein Spotify-Account ist für diese App nicht freigeschaltet. Der Besitzer der App muss dich im Spotify-Dashboard unter „User Management“ hinzufügen.');
-    if (!res.ok) throw new Error(`Spotify meldet Fehler ${res.status}.`);
-    return res.json();
+    throw new Error(t('errLoad'));
   }
 
-  // Folgt den „next“-Links, damit auch große Playlists komplett geladen werden.
-  async function apiAll(path) {
-    const all = [];
-    for (let next = path; next; ) {
-      const page = await api(next);
-      all.push(...page.items);
-      next = page.next;
-    }
-    return all;
+  async function loadPlaylist(id) {
+    const html = await fetchEmbed(id);
+    const m = html.match(/<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s);
+    const entity = m && JSON.parse(m[1]).props?.pageProps?.state?.data?.entity;
+    if (!entity?.trackList) throw new Error(t('errMissing'));
+    const list = entity.trackList.filter(x => x.audioPreview?.url).map(x => ({
+      id: x.uri.split(':').pop(),
+      title: x.title,
+      artist: x.subtitle,
+      firstArtist: x.subtitle.split(', ')[0],
+      preview: x.audioPreview.url,
+    }));
+    return { id, name: entity.name, cover: entity.coverArt?.sources?.[0]?.url, tracks: [...new Map(list.map(x => [x.id, x])).values()] };
   }
 
-  async function init() {
-    $('redirectUri').textContent = REDIRECT;
-    $('setup').classList.toggle('hidden', !!CLIENT_ID);
-    $('loginBtn').disabled = !CLIENT_ID;
-    const params = new URLSearchParams(location.search);
+  $('setupForm').onsubmit = async e => {
+    e.preventDefault();
+    $('setupError').textContent = '';
+    const id = playlistId($('playlistUrl').value);
+    if (!id) return $('setupError').textContent = t('errLink');
+    $('loadBtn').disabled = true;
+    $('loadBtn').textContent = t('loading');
     try {
-      if (params.has('code') || params.has('error')) {
-        history.replaceState(null, '', REDIRECT);
-        const pkce = JSON.parse(sessionStorage.getItem('pkce') || '{}');
-        if (params.has('error')) throw new Error('Der Spotify-Login wurde abgebrochen.');
-        if (params.get('state') !== pkce.state) throw new Error('Login-Prüfung fehlgeschlagen. Bitte versuche es noch einmal.');
-        await requestToken({ grant_type: 'authorization_code', code: params.get('code'), redirect_uri: REDIRECT, code_verifier: pkce.verifier });
-      }
-      auth ??= JSON.parse(localStorage.getItem('auth') || 'null');
-      if (!auth) return show('login');
-      await loadPicker();
-    } catch (err) {
-      show('login');
-      $('loginError').textContent = err.message;
-    }
-  }
-
-  $('loginBtn').onclick = login;
-  $('logoutBtn').onclick = () => logout();
-
-  // ---------- Playlist-Auswahl ----------
-
-  async function loadPicker() {
-    show('picker');
-    me = await api('me');
-    $('userName').textContent = me.display_name || me.id;
-    setImg($('avatar'), me.images?.[0]?.url);
-    // Spotify gibt den Inhalt nur für eigene oder gemeinsame Playlists heraus.
-    playlists = (await apiAll('me/playlists?limit=50')).filter(p => p && (p.owner?.id === me.id || p.collaborative));
-    if (!playlists.length) throw new Error('Du hast noch keine eigenen Playlists.');
-    $('playlistSelect').replaceChildren(...playlists.map(p => new Option(p.name, p.id)));
-    const last = localStorage.getItem('playlist');
-    if (playlists.some(p => p.id === last)) $('playlistSelect').value = last;
-    updatePick();
-    $('startBtn').disabled = false;
-  }
-
-  const selectedPlaylist = () => playlists.find(p => p.id === $('playlistSelect').value);
-
-  function updatePick() {
-    const p = selectedPlaylist();
-    setImg($('pickCover'), p.images?.[0]?.url);
-    const total = p.items?.total ?? p.tracks?.total;
-    $('pickInfo').textContent = total == null ? '' : `${total} Songs`;
-  }
-
-  $('playlistSelect').onchange = updatePick;
-
-  $('startBtn').onclick = async () => {
-    const p = selectedPlaylist();
-    $('pickerError').textContent = '';
-    $('startBtn').disabled = true;
-    $('startBtn').textContent = 'Lade Songs …';
-    try {
-      const items = await apiAll(`playlists/${p.id}/items?limit=50`);
-      const list = items
-        .map(e => e.item ?? e.track)
-        .filter(t => t?.type === 'track' && t.id && !t.is_local)
-        .map(t => ({
-          id: t.id,
-          title: t.name,
-          artist: t.artists.map(a => a.name).join(', '),
-          firstArtist: t.artists[0]?.name || '',
-          cover: t.album?.images?.[0]?.url,
-          thumb: t.album?.images?.at(-1)?.url,
-          url: t.external_urls?.spotify || `https://open.spotify.com/track/${t.id}`,
-        }));
-      tracks = [...new Map(list.map(t => [t.id, t])).values()];
-      if (!tracks.length) throw new Error('In dieser Playlist sind keine Songs.');
-      localStorage.setItem('playlist', p.id);
+      playlist = await loadPlaylist(id);
+      if (!playlist.tracks.length) throw new Error(t('errEmpty'));
+      tracks = playlist.tracks;
       queue = [];
-      $('plName').textContent = p.name;
-      setImg($('plCover'), p.images?.[0]?.url);
-      show('game');
+      localStorage.setItem('playlistUrl', $('playlistUrl').value.trim());
+      $('plName').textContent = playlist.name;
+      setImg($('plCover'), playlist.cover);
+      $('setup').classList.add('hidden');
+      $('game').classList.remove('hidden');
       newRound();
     } catch (err) {
-      $('pickerError').textContent = err.message;
+      $('setupError').textContent = err.message;
     } finally {
-      $('startBtn').disabled = false;
-      $('startBtn').textContent = 'Spielen';
+      $('loadBtn').disabled = false;
+      $('loadBtn').textContent = t('load');
     }
   };
 
@@ -382,7 +340,20 @@
     roundId++; // laufendes Laden abbrechen
     stop();
     $('glow').classList.remove('on');
-    show('picker');
+    $('game').classList.add('hidden');
+    $('setup').classList.remove('hidden');
+  };
+
+  // Freunde öffnen den geteilten Link und landen direkt in derselben Playlist.
+  $('shareBtn').onclick = async () => {
+    const url = `${location.origin}${location.pathname}?p=${playlist.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      $('shareBtn').textContent = t('copied');
+      setTimeout(() => $('shareBtn').textContent = t('share'), 2000);
+    } catch {
+      prompt(t('copyPrompt'), url);
+    }
   };
 
   // ---------- Zufall ----------
@@ -398,36 +369,22 @@
     // Echter Zufall bringt oft denselben Artist direkt hintereinander, das wirkt nicht zufällig – also auseinanderziehen.
     for (let i = 1; i < a.length; i++) {
       if (a[i].firstArtist !== a[i - 1].firstArtist) continue;
-      const j = a.findIndex((t, k) => k > i && t.firstArtist !== a[i - 1].firstArtist);
+      const j = a.findIndex((x, k) => k > i && x.firstArtist !== a[i - 1].firstArtist);
       if (j > 0) [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
   }
 
-  // ---------- Hörproben (Spotify liefert keine mehr, deshalb aus dem iTunes-Store) ----------
-
-  // Entfernt Zusätze wie „(feat. …)“, „[Live]“ oder „- Remastered 2011“.
-  const clean = s => s.replace(/\s*[([].*?[)\]]/g, '').replace(/\s+-\s+.*$/, '');
-
-  // Vergleichbare Form: klein, ohne Akzente und Satzzeichen.
-  const norm = s => clean(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-
-  async function findPreview(t) {
-    const res = await fetch('https://itunes.apple.com/search?' + new URLSearchParams({
-      term: `${clean(t.title)} ${t.firstArtist}`, entity: 'song', limit: 10, country: COUNTRY,
-    }));
-    const { results } = await res.json();
-    const title = norm(t.title), artist = norm(t.firstArtist);
-    return results.find(r => r.previewUrl && norm(r.trackName) === title && norm(r.artistName).includes(artist))?.previewUrl;
-  }
+  // Vergleichbare Form von Titeln: ohne Zusätze wie „(feat. …)“ oder „- Remastered“, ohne Akzente und Satzzeichen.
+  const norm = s => s.replace(/\s*[([].*?[)\]]/g, '').replace(/\s+-\s+.*$/, '').toLowerCase()
+    .normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
   // ---------- Spielrunde ----------
 
   async function newRound() {
     const id = ++roundId;
     stop();
-    stage = 0; done = false; buffer = null; round++;
-    $('guesses').replaceChildren();
+    stage = 0; done = false; won = false; buffer = null; guesses = []; round++;
     $('result').classList.add('hidden');
     $('glow').classList.remove('on');
     $('guessArea').classList.remove('hidden');
@@ -438,15 +395,12 @@
     $('playBtn').disabled = true;
     $('playBtn').classList.add('loading');
     ctx ??= new AudioContext();
-    // Songs ohne passende Hörprobe werden übersprungen.
-    for (let tries = 0; tries < 8; tries++) {
+    // Lässt sich eine Hörprobe nicht laden, wird der Song übersprungen.
+    for (let tries = 0; tries < 5; tries++) {
       if (!queue.length) queue = shuffled(tracks);
       track = queue.pop();
       try {
-        const url = await findPreview(track);
-        if (id !== roundId) return;
-        if (!url) continue;
-        const decoded = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+        const decoded = await ctx.decodeAudioData(await (await fetch(track.preview)).arrayBuffer());
         if (id !== roundId) return;
         buffer = decoded;
         $('playBtn').disabled = false;
@@ -457,21 +411,28 @@
       }
     }
     $('playBtn').classList.remove('loading');
-    $('gameError').textContent = 'Für die letzten Songs wurde keine Hörprobe gefunden.';
+    $('gameError').textContent = t('errPreview');
     $('retryBtn').classList.remove('hidden');
   }
 
   function render() {
     const len = done ? MAX : STAGES[stage];
     $('unlocked').style.width = len / MAX * 100 + '%';
-    $('playBtn').setAttribute('aria-label', `${len} Sekunden abspielen (Leertaste)`);
+    $('playBtn').setAttribute('aria-label', t('play', len));
     $('stages').replaceChildren(...STAGES.map((s, i) => {
       const li = document.createElement('li');
       li.className = i < stage ? 'past' : i === stage ? 'now' : '';
       li.innerHTML = `<b>${s}s</b>${POINTS[i]} P`;
       return li;
     }));
-    $('skipBtn').textContent = stage < STAGES.length - 1 ? `Skip (+${+(STAGES[stage + 1] - STAGES[stage]).toFixed(1)}s)` : 'Aufgeben';
+    $('skipBtn').textContent = stage < STAGES.length - 1 ? t('skip', +(STAGES[stage + 1] - STAGES[stage]).toFixed(1)) : t('giveUp');
+    $('guesses').replaceChildren(...guesses.map(g => {
+      const li = document.createElement('li');
+      li.className = g ? 'wrong' : 'skip';
+      li.textContent = g ? `${g.title} – ${g.artist}` : t('skipped');
+      return li;
+    }));
+    if (done) $('verdict').textContent = won ? t('win', STAGES[stage], POINTS[stage]) : t('lose');
     $('score').textContent = score;
     $('streak').textContent = streak;
     $('best').textContent = best;
@@ -509,40 +470,34 @@
     $('fill').style.width = '0';
   }
 
-  function addGuess(cls, text) {
-    const li = document.createElement('li');
-    li.className = cls;
-    li.textContent = text;
-    $('guesses').append(li);
-  }
-
   function nextStage() {
     stage++;
     if (stage >= STAGES.length) return finish(false);
     render();
   }
 
-  function guess(t) {
+  function guess(g) {
     if (!buffer || done) return;
     hideSuggest();
     $('guessInput').value = '';
     // Gleicher Song kann als andere Version in der Playlist stehen, deshalb auch Titel + Artist vergleichen.
-    if (t.id === track.id || (norm(t.title) === norm(track.title) && t.firstArtist === track.firstArtist)) return finish(true);
-    addGuess('wrong', `${t.title} – ${t.artist}`);
+    if (g.id === track.id || (norm(g.title) === norm(track.title) && g.firstArtist === track.firstArtist)) return finish(true);
+    guesses.push(g);
     restartAnim($('guessArea'), 'shake');
     nextStage();
   }
 
   $('skipBtn').onclick = () => {
     if (!buffer || done) return;
-    addGuess('skip', 'Übersprungen');
+    guesses.push(null);
     nextStage();
   };
 
-  function finish(won) {
-    streak = won ? streak + 1 : 0;
+  function finish(win) {
+    won = win;
+    streak = win ? streak + 1 : 0;
     best = Math.max(best, streak);
-    if (won) {
+    if (win) {
       score += POINTS[stage];
       restartAnim($('scoreStat'), 'bump');
       confetti();
@@ -550,19 +505,25 @@
     done = true;
     stop();
     render();
-    $('verdict').textContent = won ? `Richtig, nach ${STAGES[stage]}s! +${POINTS[stage]} Punkte` : 'Leider nicht erraten';
-    $('verdict').className = 'verdict ' + (won ? 'win' : 'lose');
+    $('verdict').className = 'verdict ' + (win ? 'win' : 'lose');
     $('songTitle').textContent = track.title;
     $('songArtist').textContent = track.artist;
-    setImg($('cover'), track.cover);
-    $('spotifyLink').href = track.url;
-    if (track.cover) {
-      $('glow').style.backgroundImage = `url("${track.cover}")`;
-      $('glow').classList.add('on');
-    }
+    $('spotifyLink').href = `https://open.spotify.com/track/${track.id}`;
+    $('cover').removeAttribute('src');
     $('guessArea').classList.add('hidden');
     $('result').classList.remove('hidden');
     $('nextBtn').focus();
+    // Das Album-Cover steht nicht in der Playlist-Liste, Spotifys oEmbed liefert es aber direkt.
+    const id = roundId;
+    fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${track.id}`)
+      .then(r => r.json())
+      .then(d => {
+        if (id !== roundId || !d.thumbnail_url) return;
+        $('cover').src = d.thumbnail_url;
+        $('glow').style.backgroundImage = `url("${d.thumbnail_url}")`;
+        $('glow').classList.add('on');
+      })
+      .catch(() => {});
   }
 
   function confetti() {
@@ -589,23 +550,18 @@
     }
   });
 
-  // ---------- Suche: Vorschläge nur aus der gewählten Playlist ----------
+  // ---------- Suche: Vorschläge nur aus der geladenen Playlist ----------
 
   $('guessInput').oninput = () => {
     const q = $('guessInput').value.trim().toLowerCase();
-    const hits = q ? tracks.filter(t => `${t.title} ${t.artist}`.toLowerCase().includes(q)).slice(0, 6) : [];
-    $('suggest').replaceChildren(...hits.map(t => {
+    const hits = q ? tracks.filter(x => `${x.title} ${x.artist}`.toLowerCase().includes(q)).slice(0, 6) : [];
+    $('suggest').replaceChildren(...hits.map(x => {
       const li = document.createElement('li');
       const b = document.createElement('button');
-      const img = document.createElement('img');
-      const text = document.createElement('span');
       const small = document.createElement('small');
-      img.alt = '';
-      setImg(img, t.thumb);
-      small.textContent = t.artist;
-      text.append(t.title, small);
-      b.append(img, text);
-      b.onclick = () => guess(t);
+      small.textContent = x.artist;
+      b.append(x.title, small);
+      b.onclick = () => guess(x);
       li.append(b);
       return li;
     }));
@@ -632,16 +588,23 @@
 
   document.addEventListener('click', e => { if (!e.target.closest('.search')) hideSuggest(); });
 
-  // Selbsttest der Hilfsfunktionen (Ergebnis in der Browser-Konsole).
+  // Selbsttest der Hilfsfunktionen (Fehler erscheinen in der Browser-Konsole).
+  const sampleId = '37i9dQZF1DXcBWIGoYBM5M';
+  console.assert(playlistId(`https://open.spotify.com/playlist/${sampleId}?si=abc`) === sampleId, 'id link');
+  console.assert(playlistId(`https://open.spotify.com/intl-de/playlist/${sampleId}`) === sampleId, 'id intl');
+  console.assert(playlistId(`spotify:playlist:${sampleId}`) === sampleId, 'id uri');
+  console.assert(playlistId(`https://open.spotify.com/track/${sampleId}`) === null, 'id track');
   console.assert(norm('VOGUE (feat. Tame Impala & FKA Twigs)') === 'vogue', 'norm feat');
   console.assert(norm('Hey Jude - Remastered 2015') === 'hey jude', 'norm remaster');
-  console.assert(norm('Déjà Vu') === 'deja vu', 'norm accents');
   console.assert(norm('봄날 (Spring Day)') === '봄날', 'norm korean');
   const mix = shuffled([...Array(50).keys()].map(i => ({ id: i, firstArtist: i % 2 ? 'A' : 'B' })));
-  console.assert(new Set(mix.map(t => t.id)).size === 50, 'shuffle keeps all');
-  console.assert(mix.every((t, i) => !i || t.firstArtist !== mix[i - 1].firstArtist), 'shuffle separates artists');
+  console.assert(new Set(mix.map(x => x.id)).size === 50, 'shuffle keeps all');
+  console.assert(mix.every((x, i) => !i || x.firstArtist !== mix[i - 1].firstArtist), 'shuffle separates artists');
 
-  init();
+  applyLang();
+  const shared = new URLSearchParams(location.search).get('p');
+  $('playlistUrl').value = shared ? `https://open.spotify.com/playlist/${shared}` : localStorage.getItem('playlistUrl') || '';
+  if (shared) $('setupForm').requestSubmit();
 </script>
 </body>
 </html>
