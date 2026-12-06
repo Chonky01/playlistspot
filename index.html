@@ -132,7 +132,7 @@
     <div class="stats">
       <div class="stat" id="scoreStat"><b id="score">0</b><span data-i18n="score"></span></div>
       <div class="stat"><b id="streak">0</b><span data-i18n="streak"></span></div>
-      <div class="stat"><b id="best">0</b><span data-i18n="best"></span></div>
+      <div class="stat" id="recordStat"><b id="record">0</b><span data-i18n="record"></span></div>
       <div class="stat"><b id="round">0</b><span data-i18n="round"></span></div>
     </div>
     <div class="bar" id="bar" aria-hidden="true"><div class="unlocked" id="unlocked"></div><div class="fill" id="fill"></div></div>
@@ -188,7 +188,7 @@
       copied: 'Kopiert!',
       copyPrompt: 'Link zum Teilen:',
       change: 'Playlist wechseln',
-      score: 'Punkte', streak: 'Serie', best: 'Beste Serie', round: 'Runde',
+      score: 'Punkte', streak: 'Serie', record: 'Rekord', round: 'Runde',
       guessPh: 'Welcher Song ist das?',
       search: 'Song suchen',
       skip: s => `Skip (+${s}s)`,
@@ -196,7 +196,7 @@
       skipped: 'Übersprungen',
       play: s => `${s} Sekunden abspielen (Leertaste)`,
       win: (s, p) => `Richtig, nach ${s}s! +${p} Punkte`,
-      lose: 'Leider nicht erraten',
+      lose: 'Leider nicht erraten. Deine Punkte starten wieder bei 0.',
       openSpotify: 'In Spotify öffnen',
       next: 'Nächster Song',
       retry: 'Nochmal versuchen',
@@ -216,7 +216,7 @@
       copied: 'Copied!',
       copyPrompt: 'Link to share:',
       change: 'Change playlist',
-      score: 'Points', streak: 'Streak', best: 'Best streak', round: 'Round',
+      score: 'Points', streak: 'Streak', record: 'High score', round: 'Round',
       guessPh: 'Which song is this?',
       search: 'Search song',
       skip: s => `Skip (+${s}s)`,
@@ -224,7 +224,7 @@
       skipped: 'Skipped',
       play: s => `Play ${s} seconds (space bar)`,
       win: (s, p) => `Correct, after ${s}s! +${p} points`,
-      lose: 'Not this time',
+      lose: 'Not this time. Your points start again from 0.',
       openSpotify: 'Open in Spotify',
       next: 'Next song',
       retry: 'Try again',
@@ -240,7 +240,7 @@
   const t = (key, ...args) => { const v = TEXT[lang][key]; return typeof v === 'function' ? v(...args) : v; };
 
   let playlist, tracks = [], queue = [], track, buffer, stage = 0, done = false, won = false, guesses = [];
-  let score = 0, streak = 0, best = 0, round = 0, roundId = 0, ctx, source;
+  let score = 0, streak = 0, record = 0, round = 0, roundId = 0, ctx, source;
 
   for (const s of STAGES.slice(0, -1)) {
     const tick = document.createElement('div');
@@ -322,6 +322,8 @@
       if (!playlist.tracks.length) throw new Error(t('errEmpty'));
       tracks = playlist.tracks;
       queue = [];
+      score = streak = 0;
+      record = +localStorage.getItem('record:' + playlist.id) || 0; // Rekord gilt pro Playlist und bleibt nach dem Neuladen erhalten
       localStorage.setItem('playlistUrl', $('playlistUrl').value.trim());
       $('plName').textContent = playlist.name;
       setImg($('plCover'), playlist.cover);
@@ -435,7 +437,7 @@
     if (done) $('verdict').textContent = won ? t('win', STAGES[stage], POINTS[stage]) : t('lose');
     $('score').textContent = score;
     $('streak').textContent = streak;
-    $('best').textContent = best;
+    $('record').textContent = record;
     $('round').textContent = round;
   }
 
@@ -496,11 +498,17 @@
   function finish(win) {
     won = win;
     streak = win ? streak + 1 : 0;
-    best = Math.max(best, streak);
     if (win) {
       score += POINTS[stage];
       restartAnim($('scoreStat'), 'bump');
       confetti();
+      if (score > record) {
+        record = score;
+        localStorage.setItem('record:' + playlist.id, record);
+        restartAnim($('recordStat'), 'bump');
+      }
+    } else {
+      score = 0; // Punkte zählen nur für die laufende Serie
     }
     done = true;
     stop();
